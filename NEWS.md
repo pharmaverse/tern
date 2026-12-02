@@ -1,3 +1,11 @@
+# tern 0.9.13.9000
+
+### Bug Fixes
+
+* Added the CDISC PK parameter codes for mean residence time after an IV bolus (`MRTIBIFO`, `MRTIBIFP`,
+  `MRTIBLST`) and an IV continuous infusion (`MRTICIFO`, `MRTICIFP`, `MRTICLST`) to `d_pkparam()`, so
+  `h_pkparam_sort()` no longer drops records with these codes. (#1429)
+
 # tern 0.9.13
 
 ### Bug Fixes

@@ -16,3 +16,14 @@ testthat::test_that("h_pkparam_sort with out PARAMCD", {
   res <- testthat::expect_silent(result_tlg_display)
   testthat::expect_snapshot(res)
 })
+
+testthat::test_that("h_pkparam_sort keeps CDISC MRT codes for IV bolus and continuous infusion", {
+  pk_data <- data.frame(
+    PARAMCD = c("MRTICLST", "MRTIBIFO", "CMAX"),
+    PARAM = c("MRT IV Cont Inf to Last Nonzero Conc", "MRT IV Bolus Infinity Obs", "Max Conc"),
+    AVAL = c(6, 5, 10)
+  )
+  result <- h_pkparam_sort(pk_data)
+
+  testthat::expect_identical(levels(result$TLG_DISPLAY), c("Cmax", "MRTIBIFO", "MRTICLST"))
+})
