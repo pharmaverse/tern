@@ -57,6 +57,11 @@
 #' @param nested (`flag`)\cr whether this layout instruction should be applied within the existing layout structure _if
 #'   possible (`TRUE`, the default) or as a new top-level element (`FALSE`). Ignored if it would nest a split.
 #'   underneath analyses, which is not allowed.
+#' @param at_sibling (`character(1)` or `NULL`)\cr
+#'   If non-null, a preceding split or analyze to anchor this instruction to as
+#'   a direct sibling. Cannot select an instruction that is downstream of a
+#'   point where a previously used anchor (See [rtables::split_rows_by()] or
+#'   [rtables::analyze()] for details).
 #' @param prune_zero_rows (`flag`)\cr whether to prune all zero rows.
 #' @param riskdiff (`flag`)\cr whether a risk difference column is present. When set to `TRUE`, [add_riskdiff()] must be
 #'   used as `split_fun` in the prior column split of the table layout, specifying which columns should be compared.

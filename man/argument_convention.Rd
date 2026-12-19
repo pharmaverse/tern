@@ -93,6 +93,12 @@ two proportions. For options, see \code{\link[=test_proportion_diff]{test_propor
 possible (\code{TRUE}, the default) or as a new top-level element (\code{FALSE}). Ignored if it would nest a split.
 underneath analyses, which is not allowed.}
 
+\item{at_sibling}{(\code{character(1)} or \code{NULL})\cr
+If non-null, a preceding split or analyze to anchor this instruction to as
+a direct sibling. Cannot select an instruction that is downstream of a
+point where a previously used anchor (See \code{\link[rtables:split_rows_by]{rtables::split_rows_by()}} or
+\code{\link[rtables:analyze]{rtables::analyze()}} for details).}
+
 \item{prune_zero_rows}{(\code{flag})\cr whether to prune all zero rows.}
 
 \item{riskdiff}{(\code{flag})\cr whether a risk difference column is present. When set to \code{TRUE}, \code{\link[=add_riskdiff]{add_riskdiff()}} must be

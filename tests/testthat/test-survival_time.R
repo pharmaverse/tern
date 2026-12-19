@@ -116,15 +116,24 @@ testthat::test_that("surv_time works with customized arguments", {
       is_event = CNSR == 0
     )
 
+  control_st <- control_surv_time(
+    conf_level = 0.9, conf_type = "log", quantiles = c(0.4, 0.6)
+  )
+
   result <- basic_table() |>
     split_cols_by(var = "ARMCD") |>
+    split_rows_by("RACE", split_fun = keep_split_levels(c("ASIAN", "WHITE"))) |>
+    split_rows_by("SEX") |>
+    estimate_proportion("is_event") |>
     surv_time(
       vars = "AVAL",
       var_labels = "Survival Time (Months)",
       is_event = "is_event",
+      nested = FALSE,
+      at_sibling = "SEX",
       .stats = get_stats("surv_time"),
       .formats = list(median_ci = "auto"),
-      control = control_surv_time(conf_level = 0.9, conf_type = "log", quantiles = c(0.4, 0.6))
+      control = control_st
     ) |>
     build_table(df = adtte_f)
 
