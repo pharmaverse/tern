@@ -39,14 +39,18 @@ prop_jeffreys(rsp, n = length(rsp), conf_level)
 
 \item{correct}{(\code{flag})\cr whether to apply continuity correction.}
 
-\item{strata}{(\code{factor})\cr variable with one level per stratum and same length as \code{rsp}.}
+\item{strata}{(\code{factor})\cr stratification vector of the same length as \code{rsp}.
+Missing values are not allowed, and unused factor levels (levels
+that do not appear in \code{strata}) are ignored. At least one stratum must
+contain both responders and non-responders; otherwise, an error is thrown.}
 
-\item{weights}{(\code{numeric} or \code{NULL})\cr weights for each level of the strata. If \code{NULL}, they are
-estimated using the iterative algorithm proposed in \insertCite{Yan2010-jt;textual}{tern} that
-minimizes the weighted squared length of the confidence interval.}
+\item{weights}{(\code{numeric} or \code{NULL})\cr weights for each level of the strata.
+If \code{NULL}, they are estimated using the iterative algorithm proposed in
+\insertCite{Yan2010-jt;textual}{tern} that minimizes the weighted squared
+length of the confidence interval.}
 
-\item{max_iterations}{(\code{count})\cr maximum number of iterations for the iterative procedure used
-to find estimates of optimal weights.}
+\item{max_iterations}{(\code{count})\cr maximum number of iterations for the
+iterative procedure used to find estimates of optimal weights.}
 }
 \value{
 Confidence interval of a proportion.
