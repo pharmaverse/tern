@@ -55,7 +55,10 @@ prop_jeffreys(rsp, n = length(rsp), conf_level)
 - strata:
 
   (`factor`)\
-  variable with one level per stratum and same length as `rsp`.
+  stratification vector of the same length as `rsp`. Missing values are
+  not allowed, and unused factor levels (levels that do not appear in
+  `strata`) are ignored. At least one stratum must contain both
+  responders and non-responders; otherwise, an error is thrown.
 
 - weights:
 
