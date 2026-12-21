@@ -243,7 +243,8 @@ surv_time <- function(lyt,
                       ref_fn_censor = TRUE,
                       na_str = default_na_str(),
                       nested = TRUE,
-                      at_sibling = NULL,
+                      at_sibling = NULL, 
+                      section_div = NA_character_,
                       ...,
                       var_labels = "Time to Event",
                       show_labels = "visible",
@@ -285,6 +286,7 @@ surv_time <- function(lyt,
     na_str = na_str,
     nested = nested,
     at_sibling = at_sibling,
+    section_div = section_div,
     extra_args = extra_args
   )
 }
