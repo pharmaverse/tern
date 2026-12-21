@@ -184,6 +184,45 @@
         Range                                0.3 - 155.5                    0.1 - 154.1                     0.6 - 80.7         
         Min - Max (with censoring)           0.3 to 155.5                   0.1 to 154.1                   0.6 to 80.7         
 
+# surv_time works with customized arguments (at_sibling)
+
+    Code
+      res
+    Output
+                                                 ARM A           ARM B            ARM C     
+      ——————————————————————————————————————————————————————————————————————————————————————
+      ASIAN                                                                                 
+        SEX                                                                                 
+          F                                                                                 
+            Responders                        12 (54.5%)      19 (79.2%)       15 (100.0%)  
+            95% CI (Wald, with correction)   (31.5, 77.6)    (60.8, 97.5)     (96.7, 100.0) 
+          M                                                                                 
+            Responders                         8 (50.0%)      12 (63.2%)        8 (57.1%)   
+            95% CI (Wald, with correction)   (22.4, 77.6)    (38.8, 87.5)     (27.6, 86.6)  
+        Survival Time (Months)                                                              
+          Median                                 49.3            24.0             14.0      
+            95% CI                           (32.0, 57.8)    (17.3, 32.9)      (8.7, 25.9)  
+          25% and 75%-ile                     26.8, 57.8       6.1, 41.3        5.7, 36.3   
+          Range                              0.7 to 155.5    0.1 to 154.1      0.6 to 80.7  
+      WHITE                                                                                 
+        SEX                                                                                 
+          F                                                                                 
+            Responders                         5 (83.3%)       4 (80.0%)        3 (75.0%)   
+            95% CI (Wald, with correction)   (45.2, 100.0)   (34.9, 100.0)    (20.1, 100.0) 
+          M                                                                                 
+            Responders                         4 (80.0%)      7 (100.0%)        5 (71.4%)   
+            95% CI (Wald, with correction)   (34.9, 100.0)   (92.9, 100.0)    (30.8, 100.0) 
+        Survival Time (Months)                                                              
+          Median                                 26.2            19.4             24.8      
+            95% CI                             (5.5, NA)     (12.4, 42.0)      (2.7, 32.9)  
+          25% and 75%-ile                      5.5, 38.7      12.4, 42.0        2.7, 32.9   
+          Range                               0.7 to 65.3     2.9 to 75.2    1.0 to 52.4 {1}
+      ——————————————————————————————————————————————————————————————————————————————————————
+      
+      {1} - Censored observation: range maximum
+      ——————————————————————————————————————————————————————————————————————————————————————
+      
+
 # surv_time works with referential footnotes
 
     Code

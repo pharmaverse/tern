@@ -49,6 +49,12 @@ that constitute the split. A custom label can be set for this level via the \cod
 \item{alternative}{(\code{string})\cr whether \code{two.sided}, or one-sided \code{less} or \code{greater} p-value
 should be displayed.}
 
+\item{at_sibling}{(\code{character(1)} or \code{NULL})\cr
+If non-null, a preceding split or analyze to anchor this instruction to as
+a direct sibling. Cannot select an instruction that is downstream of a
+point where a previously used anchor (See \code{\link[rtables:split_rows_by]{rtables::split_rows_by()}} or
+\code{\link[rtables:analyze]{rtables::analyze()}} for details).}
+
 \item{col_by}{(\code{factor})\cr defining column groups.}
 
 \item{conf_level}{(\code{proportion})\cr confidence level of the interval.}

@@ -15,6 +15,8 @@ surv_time(
   ref_fn_censor = TRUE,
   na_str = default_na_str(),
   nested = TRUE,
+  at_sibling = NULL,
+  section_div = NA_character_,
   ...,
   var_labels = "Time to Event",
   show_labels = "visible",
@@ -65,6 +67,15 @@ when the \code{range} statistic is included.}
 \item{nested}{(\code{flag})\cr whether this layout instruction should be applied within the existing layout structure _if
 possible (\code{TRUE}, the default) or as a new top-level element (\code{FALSE}). Ignored if it would nest a split.
 underneath analyses, which is not allowed.}
+
+\item{at_sibling}{(\code{character(1)} or \code{NULL})\cr
+If non-null, a preceding split or analyze to anchor this instruction to as
+a direct sibling. Cannot select an instruction that is downstream of a
+point where a previously used anchor (See \code{\link[rtables:split_rows_by]{rtables::split_rows_by()}} or
+\code{\link[rtables:analyze]{rtables::analyze()}} for details).}
+
+\item{section_div}{(\code{string})\cr string which should be repeated as a section divider after each group
+defined by this split instruction, or \code{NA_character_} (the default) for no section divider.}
 
 \item{...}{additional arguments for the lower level functions.}
 

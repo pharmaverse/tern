@@ -132,6 +132,33 @@ testthat::test_that("surv_time works with customized arguments", {
   testthat::expect_snapshot(res)
 })
 
+testthat::test_that("surv_time works with customized arguments (at_sibling)", {
+  adtte_f <- tern_ex_adtte |>
+    dplyr::filter(PARAMCD == "OS") |>
+    dplyr::mutate(
+      AVAL = day2month(AVAL),
+      is_event = CNSR == 0
+    )
+
+  lyt <- basic_table() |>
+    split_cols_by(var = "ARMCD") |>
+    split_rows_by("RACE", split_fun = keep_split_levels(c("ASIAN", "WHITE"))) |>
+    split_rows_by("SEX") |>
+    estimate_proportion("is_event") |>
+    surv_time(
+      vars = "AVAL",
+      var_labels = "Survival Time (Months)",
+      is_event = "is_event",
+      nested = FALSE,
+      at_sibling = "SEX"
+    )
+  res <- testthat::expect_silent(
+    build_table(lyt, df = adtte_f)
+  )
+
+  testthat::expect_snapshot(res)
+})
+
 testthat::test_that("surv_time works with referential footnotes", {
   adtte_f <- tern_ex_adtte |>
     dplyr::filter(PARAMCD == "OS") |>

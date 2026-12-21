@@ -31,6 +31,11 @@
 #'   that constitute the split. A custom label can be set for this level via the `custom_label` argument.
 #' @param alternative (`string`)\cr whether `two.sided`, or one-sided `less` or `greater` p-value
 #'   should be displayed.
+#' @param at_sibling (`character(1)` or `NULL`)\cr
+#'   If non-null, a preceding split or analyze to anchor this instruction to as
+#'   a direct sibling. Cannot select an instruction that is downstream of a
+#'   point where a previously used anchor (See [rtables::split_rows_by()] or
+#'   [rtables::analyze()] for details).
 #' @param col_by (`factor`)\cr defining column groups.
 #' @param conf_level (`proportion`)\cr confidence level of the interval.
 #' @param data (`data.frame`)\cr the dataset containing the variables to summarize.
