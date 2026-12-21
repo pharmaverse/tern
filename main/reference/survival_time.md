@@ -20,6 +20,8 @@ surv_time(
   ref_fn_censor = TRUE,
   na_str = default_na_str(),
   nested = TRUE,
+  at_sibling = NULL,
+  section_div = NA_character_,
   ...,
   var_labels = "Time to Event",
   show_labels = "visible",
@@ -102,6 +104,24 @@ a_surv_time(
   layout structure \_if possible (`TRUE`, the default) or as a new
   top-level element (`FALSE`). Ignored if it would nest a split.
   underneath analyses, which is not allowed.
+
+- at_sibling:
+
+  (`character(1)` or `NULL`)\
+  If non-null, a preceding split or analyze to anchor this instruction
+  to as a direct sibling. Cannot select an instruction that is
+  downstream of a point where a previously used anchor (See
+  [`rtables::split_rows_by()`](https://insightsengineering.github.io/rtables/latest-tag/reference/split_rows_by.html)
+  or
+  [`rtables::analyze()`](https://insightsengineering.github.io/rtables/latest-tag/reference/analyze.html)
+  for details).
+
+- section_div:
+
+  (`string`)\
+  string which should be repeated as a section divider after each group
+  defined by this split instruction, or `NA_character_` (the default)
+  for no section divider.
 
 - ...:
 

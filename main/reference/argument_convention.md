@@ -107,6 +107,17 @@ that are used repeatedly to express an analysis.
   whether `two.sided`, or one-sided `less` or `greater` p-value should
   be displayed.
 
+- at_sibling:
+
+  (`character(1)` or `NULL`)\
+  If non-null, a preceding split or analyze to anchor this instruction
+  to as a direct sibling. Cannot select an instruction that is
+  downstream of a point where a previously used anchor (See
+  [`rtables::split_rows_by()`](https://insightsengineering.github.io/rtables/latest-tag/reference/split_rows_by.html)
+  or
+  [`rtables::analyze()`](https://insightsengineering.github.io/rtables/latest-tag/reference/analyze.html)
+  for details).
+
 - col_by:
 
   (`factor`)\
