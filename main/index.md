@@ -69,9 +69,9 @@ Analysis tables:
   [here](https://pharmaverse.github.io/tern/latest-tag/reference/analyze_colvars_functions.html)
 
 Many of these outputs are available to be added into
-[`teal`](https://insightsengineering.github.io/teal/) shiny applications
-for interactive exploration of data. These `teal` modules are available
-in the
+[`teal`](https://pharmaverse.github.io/teal/) shiny applications for
+interactive exploration of data. These `teal` modules are available in
+the
 [`teal.modules.clinical`](https://insightsengineering.github.io/teal.modules.clinical/)
 package.
 

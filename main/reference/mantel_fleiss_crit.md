@@ -51,20 +51,20 @@ The Mantel-Fleiss statistic is calculated as
 \$\$ MF = \min\left( \[\sum_h m\_{11h} - \sum_h {(n\_{11h})}\_L\],\\
 \[\sum_h {(n\_{11h})}\_U - \sum_h m\_{11h}\] \right), \$\$
 
-where \\h\\ indexes the non-empty strata. For each stratum \\h\\, the
-expected frequency of cell \\(1, 1)\\ in table \\h\\, under the
+where \\(h\\) indexes the non-empty strata. For each stratum \\(h\\),
+the expected frequency of cell \\((1, 1)\\) in table \\(h\\), under the
 hypothesis of no association between group and response, is
 
 \$\$ m\_{11h} = \frac{n\_{1.h} n\_{.1h}}{n_h}. \$\$
 
-The lower and upper bounds for \\n\_{11h}\\, given the marginal totals,
-are:
+The lower and upper bounds for \\(n\_{11h}\\), given the marginal
+totals, are:
 
 \$\$ {(n\_{11h})}\_L = \max(0, n\_{1.h} - n\_{.2h}), \$\$ \$\$
 {(n\_{11h})}\_U = \min(n\_{.1h}, n\_{1.h}). \$\$
 
-The Mantel-Fleiss criterion is satisfied when \\MF \ge\\ `threshold`. By
-default, `threshold = 5`, corresponding to the criterion described by
+The Mantel-Fleiss criterion is satisfied when \\(MF \ge\\) `threshold`.
+By default, `threshold = 5`, corresponding to the criterion described by
 Mantel and Fleiss (1980).
 
 Strata with all cell counts equal to zero are excluded from the

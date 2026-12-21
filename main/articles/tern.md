@@ -202,10 +202,10 @@ reference](https://pharmaverse.github.io/tern/latest-tag/reference/index.html#gr
 
 Most `tern` outputs can be easily converted into `shiny` apps. We
 recommend building apps using the [`teal`
-package](https://insightsengineering.github.io/teal/latest-tag/), a
-shiny-based interactive exploration framework for analyzing data. A
-variety of pre-made `teal` shiny apps for `tern` outputs are available
-in the [`teal.modules.clinical`
+package](https://pharmaverse.github.io/teal/latest-tag/), a shiny-based
+interactive exploration framework for analyzing data. A variety of
+pre-made `teal` shiny apps for `tern` outputs are available in the
+[`teal.modules.clinical`
 package](https://insightsengineering.github.io/teal.modules.clinical/latest-tag/).
 
 ## Summary

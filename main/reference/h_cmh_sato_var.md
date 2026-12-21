@@ -61,11 +61,11 @@ h_cmh_sato_var(prop)
   The vectors `x1`, `x2`, `n1`, `n2`, and `w` must be of the same
   length.
 
-  The unnormalized CMH weights for stratum \\i\\ given by \$\$
-  \frac{n\_{1i} n\_{2i}}{n\_{1i} + n\_{2i}}, \$\$ for \\n\_{1i} +
-  n\_{2i} \> 0\\, where \\n\_{1i}\\ is the total number of observations
-  in group \\1\\ in stratum \\i\\, and \\n\_{2i}\\ is the total number
-  of observations in group \\2\\ in stratum \\i\\.
+  The unnormalized CMH weights for stratum \\(i\\) given by \$\$
+  \frac{n\_{1i} n\_{2i}}{n\_{1i} + n\_{2i}}, \$\$ for \\(n\_{1i} +
+  n\_{2i} \> 0\\), where \\(n\_{1i}\\) is the total number of
+  observations in group \\(1\\) in stratum \\(i\\), and \\(n\_{2i}\\) is
+  the total number of observations in group \\(2\\) in stratum \\(i\\).
 
   Missing weights in `w` are allowed and are ignored when calculating
   their sum.
