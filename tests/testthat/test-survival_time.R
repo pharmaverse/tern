@@ -116,11 +116,31 @@ testthat::test_that("surv_time works with customized arguments", {
       is_event = CNSR == 0
     )
 
-  control_st <- control_surv_time(
-    conf_level = 0.9, conf_type = "log", quantiles = c(0.4, 0.6)
-  )
-
   result <- basic_table() |>
+    split_cols_by(var = "ARMCD") |>
+    surv_time(
+      vars = "AVAL",
+      var_labels = "Survival Time (Months)",
+      is_event = "is_event",
+      .stats = get_stats("surv_time"),
+      .formats = list(median_ci = "auto"),
+      control = control_surv_time(conf_level = 0.9, conf_type = "log", quantiles = c(0.4, 0.6))
+    ) |>
+    build_table(df = adtte_f)
+
+  res <- testthat::expect_silent(result)
+  testthat::expect_snapshot(res)
+})
+
+testthat::test_that("surv_time works with customized arguments (at_sibling)", {
+  adtte_f <- tern_ex_adtte |>
+    dplyr::filter(PARAMCD == "OS") |>
+    dplyr::mutate(
+      AVAL = day2month(AVAL),
+      is_event = CNSR == 0
+    )
+
+  lyt <- basic_table() |>
     split_cols_by(var = "ARMCD") |>
     split_rows_by("RACE", split_fun = keep_split_levels(c("ASIAN", "WHITE"))) |>
     split_rows_by("SEX") |>
@@ -130,14 +150,12 @@ testthat::test_that("surv_time works with customized arguments", {
       var_labels = "Survival Time (Months)",
       is_event = "is_event",
       nested = FALSE,
-      at_sibling = "SEX",
-      .stats = get_stats("surv_time"),
-      .formats = list(median_ci = "auto"),
-      control = control_st
-    ) |>
-    build_table(df = adtte_f)
+      at_sibling = "SEX"
+    )
+  res <- testthat::expect_silent(
+    build_table(lyt, df = adtte_f)
+  )
 
-  res <- testthat::expect_silent(result)
   testthat::expect_snapshot(res)
 })
 
