@@ -63,12 +63,13 @@ a_proportion(
 for proportion of successful outcomes; one of \code{waldcc}, \code{wald}, \code{clopper-pearson},
 \code{wilson}, \code{wilsonc}, \code{strat_wilson}, \code{strat_wilsonc}, \code{agresti-coull} or \code{jeffreys}.}
 
-\item{weights}{(\code{numeric} or \code{NULL})\cr weights for each level of the strata. If \code{NULL}, they are
-estimated using the iterative algorithm proposed in \insertCite{Yan2010-jt;textual}{tern} that
-minimizes the weighted squared length of the confidence interval.}
+\item{weights}{(\code{numeric} or \code{NULL})\cr weights for each level of the strata.
+If \code{NULL}, they are estimated using the iterative algorithm proposed in
+\insertCite{Yan2010-jt;textual}{tern} that minimizes the weighted squared
+length of the confidence interval.}
 
-\item{max_iterations}{(\code{count})\cr maximum number of iterations for the iterative procedure used
-to find estimates of optimal weights.}
+\item{max_iterations}{(\code{count})\cr maximum number of iterations for the
+iterative procedure used to find estimates of optimal weights.}
 
 \item{variables}{(named \code{list} of \code{string})\cr list of additional analysis variables.}
 

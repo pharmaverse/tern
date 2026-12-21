@@ -100,10 +100,10 @@ s_proportion <- function(df,
   }
 
   # Finding the Responders
-  if (checkmate::test_atomic_vector(df)) {
-    rsp <- as.logical(df)
+  rsp <- if (checkmate::test_atomic_vector(df)) {
+    as.logical(df)
   } else {
-    rsp <- as.logical(df[[.var]])
+    as.logical(df[[.var]])
   }
 
   # Stop for stratified analysis
@@ -323,14 +323,18 @@ prop_wilson <- function(rsp, n = length(rsp), conf_level, correct = FALSE) {
 #' @describeIn h_proportions Calculates the stratified Wilson confidence
 #'   interval for unequal proportions as described in \insertCite{Yan2010-jt;textual}{tern}
 #'
-#' @param strata (`factor`)\cr variable with one level per stratum and same length as `rsp`.
-#' @param weights (`numeric` or `NULL`)\cr weights for each level of the strata. If `NULL`, they are
-#'   estimated using the iterative algorithm proposed in \insertCite{Yan2010-jt;textual}{tern} that
-#'   minimizes the weighted squared length of the confidence interval.
-#' @param max_iterations (`count`)\cr maximum number of iterations for the iterative procedure used
-#'   to find estimates of optimal weights.
-#' @param correct (`flag`)\cr whether to include the continuity correction. For further information, see for example
-#'   for [stats::prop.test()].
+#' @param strata (`factor`)\cr stratification vector of the same length as `rsp`.
+#'   Missing values are not allowed, and unused factor levels (levels
+#'   that do not appear in `strata`) are ignored. At least one stratum must
+#'   contain both responders and non-responders; otherwise, an error is thrown.
+#' @param weights (`numeric` or `NULL`)\cr weights for each level of the strata.
+#'   If `NULL`, they are estimated using the iterative algorithm proposed in
+#'   \insertCite{Yan2010-jt;textual}{tern} that minimizes the weighted squared
+#'   length of the confidence interval.
+#' @param max_iterations (`count`)\cr maximum number of iterations for the
+#'   iterative procedure used to find estimates of optimal weights.
+#' @param correct (`flag`)\cr whether to include the continuity correction.
+#'   For further information, see for example for [stats::prop.test()].
 #'
 #' @references
 #' \insertRef{Yan2010-jt}{tern}
@@ -368,13 +372,19 @@ prop_strat_wilson <- function(rsp,
                               max_iterations = NULL,
                               correct = FALSE) {
   checkmate::assert_logical(rsp, any.missing = FALSE)
-  checkmate::assert_factor(strata, len = length(rsp))
+  checkmate::assert_factor(strata, len = length(rsp), any.missing = FALSE)
   assert_proportion_value(conf_level)
 
-  tbl <- table(rsp, strata)
-  n_strata <- length(unique(strata))
+  tbl <- table(factor(rsp, levels = c("TRUE", "FALSE")), strata)
+  if (!any(colSums(tbl > 0L) == 2L)) {
+    stop(
+      "The stratified Wilson confidence interval is not defined ",
+      "when no stratum has both responders and non-responders."
+    )
+  }
 
   # Checking the weights and maximum number of iterations.
+  n_strata <- length(unique(strata))
   do_iter <- FALSE
   if (is.null(weights)) {
     weights <- rep(1 / n_strata, n_strata) # Initialization for iterative procedure
