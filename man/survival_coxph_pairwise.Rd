@@ -22,6 +22,10 @@ s_coxph_pairwise(
 a_coxph_pairwise(
   df,
   ...,
+  .ref_group,
+  .in_ref_col,
+  .var,
+  .df_row = NULL,
   .stats = NULL,
   .stat_names = NULL,
   .formats = NULL,
@@ -78,6 +82,8 @@ supported when \code{pval_method = "likelihood"}.
 }}
 
 \item{...}{additional arguments for the lower level functions.}
+
+\item{.df_row}{(\code{data.frame} or \code{NULL})\cr data for the current row, supplied by \code{rtables} for automatic formatting.}
 
 \item{.stats}{(\code{character})\cr statistics to select for the table.
 
@@ -167,7 +173,7 @@ s_coxph_pairwise(
   is_event = "is_event"
 )
 
-# Direct use of the formatted analysis function is possible:
+# Direct use of the formatted analysis function:
 basic_table() |>
   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
   add_colcounts() |>

@@ -12,6 +12,7 @@
 #' @inheritParams s_surv_time
 #' @param strata (`character` or `NULL`)\cr variable names indicating stratification factors.
 #' @param strat `r lifecycle::badge("deprecated")` Please use the `strata` argument instead.
+#' @param .df_row (`data.frame` or `NULL`)\cr data for the current row, supplied by `rtables` for automatic formatting.
 #' @param control (`list`)\cr parameters for comparison details, specified by using the helper function
 #'   [control_coxph()]. Some possible parameter options are:
 #'   * `pval_method` (`string`)\cr p-value method for testing the null hypothesis that hazard ratio = 1. Default
@@ -185,7 +186,7 @@ s_coxph_pairwise <- function(df,
 #' * `a_coxph_pairwise()` returns the corresponding list with formatted [rtables::CellValue()].
 #'
 #' @examples
-#' # Direct use of the formatted analysis function is possible:
+#' # Direct use of the formatted analysis function:
 #' basic_table() |>
 #'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
 #'   add_colcounts() |>
@@ -205,6 +206,10 @@ s_coxph_pairwise <- function(df,
 #' @order 2
 a_coxph_pairwise <- function(df,
                              ...,
+                             .ref_group,
+                             .in_ref_col,
+                             .var,
+                             .df_row = NULL,
                              .stats = NULL,
                              .stat_names = NULL,
                              .formats = NULL,
@@ -212,7 +217,14 @@ a_coxph_pairwise <- function(df,
                              .indent_mods = NULL) {
   # Check for additional parameters to the statistics function
   dots_extra_args <- list(...)
-  extra_afun_params <- retrieve_extra_afun_params(names(dots_extra_args$.additional_fun_parameters))
+  extra_afun_params <- retrieve_extra_afun_params(setdiff(
+    names(dots_extra_args$.additional_fun_parameters),
+    c(".ref_group", ".in_ref_col", ".var", ".df_row")
+  ))
+  extra_afun_params <- c(
+    list(.ref_group = .ref_group, .in_ref_col = .in_ref_col, .var = .var, .df_row = .df_row),
+    extra_afun_params
+  )
   dots_extra_args$.additional_fun_parameters <- NULL
 
   # Check for user-defined functions
@@ -327,7 +339,9 @@ coxph_pairwise <- function(lyt,
 
   # Append additional info from layout to the analysis function
   extra_args[[".additional_fun_parameters"]] <- get_additional_afun_params(add_alt_df = FALSE)
-  formals(a_coxph_pairwise) <- c(formals(a_coxph_pairwise), extra_args[[".additional_fun_parameters"]])
+  additional_formals <- extra_args[[".additional_fun_parameters"]]
+  additional_formals <- additional_formals[setdiff(names(additional_formals), names(formals(a_coxph_pairwise)))]
+  formals(a_coxph_pairwise) <- c(formals(a_coxph_pairwise), additional_formals)
 
   analyze(
     lyt = lyt,
