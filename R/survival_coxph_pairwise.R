@@ -50,7 +50,7 @@ NULL
 #'
 #' s_coxph_pairwise(
 #'   df = filter(adtte_f, ARMCD == "ARM A"),
-#'   .ref_group = filter(adtte_f, ARMCD == "ARM B")
+#'   .ref_group = filter(adtte_f, ARMCD == "ARM B"),
 #'   .in_ref_col = FALSE,
 #'   .var = "AVAL",
 #'   is_event = "is_event"
