@@ -28,7 +28,7 @@
 #'   Options are: ``r shQuote(get_stats("coxph_pairwise"), type = "sh")``
 #'
 #' @name survival_coxph_pairwise
-#' @order 1
+#' @order 0
 NULL
 
 #' @describeIn survival_coxph_pairwise Statistics function which analyzes HR, CIs of HR, and p-value of a Cox-PH model.
@@ -41,7 +41,23 @@ NULL
 #'   * `n_tot`: Total number of observations.
 #'   * `n_tot_events`: Total number of events.
 #'
-#' @keywords internal
+#' @examples
+#' library(dplyr)
+#'
+#' adtte_f <- tern_ex_adtte |>
+#'   filter(PARAMCD == "OS") |>
+#'   mutate(is_event = CNSR == 0)
+#'
+#' s_coxph_pairwise(
+#'   df = filter(adtte_f, ARMCD == "ARM A"),
+#'   .ref_group = filter(adtte_f, ARMCD == "ARM B")
+#'   .in_ref_col = FALSE,
+#'   .var = "AVAL",
+#'   is_event = "is_event"
+#' )
+#'
+#' @export
+#' @order 1
 s_coxph_pairwise <- function(df,
                              .ref_group,
                              .in_ref_col,
@@ -169,12 +185,6 @@ s_coxph_pairwise <- function(df,
 #' * `a_coxph_pairwise()` returns the corresponding list with formatted [rtables::CellValue()].
 #'
 #' @examples
-#' library(dplyr)
-#'
-#' adtte_f <- tern_ex_adtte |>
-#'   filter(PARAMCD == "OS") |>
-#'   mutate(is_event = CNSR == 0)
-#'
 #' # Direct use of the formatted analysis function is possible:
 #' basic_table() |>
 #'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
@@ -284,7 +294,6 @@ a_coxph_pairwise <- function(df,
 #'     control = control_coxph(pval_method = "wald")
 #'   ) |>
 #'   build_table(df = adtte_f)
-#'
 #' @export
 #' @order 3
 coxph_pairwise <- function(lyt,

@@ -2,7 +2,7 @@
 
 ### Enhancements
 
-* Exported `a_coxph_pairwise()` to allow direct use as `afun` in `rtables::analyze()`.
+* Exported `s_coxph_pairwise()` and `a_coxph_pairwise()` to allow direct use as standalone statistics and formatting functions.
 
 ### Bug Fixes
 

@@ -68,6 +68,7 @@ reference:
       - s_surv_timepoint
       - s_surv_time
       - s_test_proportion_diff
+      - s_coxph_pairwise
       - a_coxph_pairwise
       - coxph_pairwise
 
