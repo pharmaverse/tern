@@ -1,5 +1,9 @@
 # tern 0.9.13.9000
 
+### Enhancements
+
+* Exported `a_coxph_pairwise()` to allow direct use as `afun` in `rtables::analyze()`.
+
 ### Bug Fixes
 
 * `prop_strat_wilson()` now gives an informative error when no stratum has both

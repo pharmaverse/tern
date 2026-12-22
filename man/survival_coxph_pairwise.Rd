@@ -2,11 +2,21 @@
 % Please edit documentation in R/survival_coxph_pairwise.R
 \name{survival_coxph_pairwise}
 \alias{survival_coxph_pairwise}
+\alias{a_coxph_pairwise}
 \alias{coxph_pairwise}
 \alias{s_coxph_pairwise}
-\alias{a_coxph_pairwise}
 \title{Analyze a pairwise Cox-PH model}
 \usage{
+a_coxph_pairwise(
+  df,
+  ...,
+  .stats = NULL,
+  .stat_names = NULL,
+  .formats = NULL,
+  .labels = NULL,
+  .indent_mods = NULL
+)
+
 coxph_pairwise(
   lyt,
   vars,
@@ -36,18 +46,27 @@ s_coxph_pairwise(
   control = control_coxph(),
   ...
 )
-
-a_coxph_pairwise(
-  df,
-  ...,
-  .stats = NULL,
-  .stat_names = NULL,
-  .formats = NULL,
-  .labels = NULL,
-  .indent_mods = NULL
-)
 }
 \arguments{
+\item{df}{(\code{data.frame})\cr data set containing all analysis variables.}
+
+\item{...}{additional arguments for the lower level functions.}
+
+\item{.stats}{(\code{character})\cr statistics to select for the table.
+
+Options are: \verb{'pvalue', 'hr', 'hr_ci', 'hr_ci_3d', 'lr_stat_df', 'n_tot', 'n_tot_events'}}
+
+\item{.stat_names}{(\code{character})\cr names of the statistics that are passed directly to name single statistics
+(\code{.stats}). This option is visible when producing \code{\link[rtables:as_result_df]{rtables::as_result_df()}} with \code{make_ard = TRUE}.}
+
+\item{.formats}{(named \code{character} or \code{list})\cr formats for the statistics. See Details in \code{analyze_vars} for more
+information on the \code{"auto"} setting.}
+
+\item{.labels}{(named \code{character})\cr labels for the statistics (without indent).}
+
+\item{.indent_mods}{(named \code{integer})\cr indent modifiers for the labels. Defaults to 0, which corresponds to the
+unmodified default behavior. Can be negative.}
+
 \item{lyt}{(\code{PreDataTableLayouts})\cr layout that analyses will be added to.}
 
 \item{vars}{(\code{character})\cr variable names for the primary analysis variable to be iterated over.}
@@ -74,31 +93,12 @@ supported when \code{pval_method = "likelihood"}.
 possible (\code{TRUE}, the default) or as a new top-level element (\code{FALSE}). Ignored if it would nest a split.
 underneath analyses, which is not allowed.}
 
-\item{...}{additional arguments for the lower level functions.}
-
 \item{var_labels}{(\code{character})\cr variable labels.}
 
 \item{show_labels}{(\code{string})\cr label visibility: one of "default", "visible" and "hidden".}
 
 \item{table_names}{(\code{character})\cr this can be customized in the case that the same \code{vars} are analyzed multiple
 times, to avoid warnings from \code{rtables}.}
-
-\item{.stats}{(\code{character})\cr statistics to select for the table.
-
-Options are: \verb{'pvalue', 'hr', 'hr_ci', 'hr_ci_3d', 'lr_stat_df', 'n_tot', 'n_tot_events'}}
-
-\item{.stat_names}{(\code{character})\cr names of the statistics that are passed directly to name single statistics
-(\code{.stats}). This option is visible when producing \code{\link[rtables:as_result_df]{rtables::as_result_df()}} with \code{make_ard = TRUE}.}
-
-\item{.formats}{(named \code{character} or \code{list})\cr formats for the statistics. See Details in \code{analyze_vars} for more
-information on the \code{"auto"} setting.}
-
-\item{.labels}{(named \code{character})\cr labels for the statistics (without indent).}
-
-\item{.indent_mods}{(named \code{integer})\cr indent modifiers for the labels. Defaults to 0, which corresponds to the
-unmodified default behavior. Can be negative.}
-
-\item{df}{(\code{data.frame})\cr data set containing all analysis variables.}
 
 \item{.ref_group}{(\code{data.frame} or \code{vector})\cr the data corresponding to the reference group.}
 
@@ -112,6 +112,10 @@ by a statistics function.}
 \item{strat}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Please use the \code{strata} argument instead.}
 }
 \value{
+\itemize{
+\item \code{a_coxph_pairwise()} returns the corresponding list with formatted \code{\link[rtables:CellValue]{rtables::CellValue()}}.
+}
+
 \itemize{
 \item \code{coxph_pairwise()} returns a layout object suitable for passing to further layouting functions,
 or to \code{\link[rtables:build_table]{rtables::build_table()}}. Adding this function to an \code{rtable} layout will add formatted rows containing
@@ -128,10 +132,6 @@ the statistics from \code{s_coxph_pairwise()} to the table layout.
 \item \code{n_tot_events}: Total number of events.
 }
 }
-
-\itemize{
-\item \code{a_coxph_pairwise()} returns the corresponding list with formatted \code{\link[rtables:CellValue]{rtables::CellValue()}}.
-}
 }
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
@@ -144,12 +144,12 @@ any stratification factors via the \code{strata} argument.
 }
 \section{Functions}{
 \itemize{
+\item \code{a_coxph_pairwise()}: Formatted analysis function which is used as \code{afun} in \code{coxph_pairwise()}.
+
 \item \code{coxph_pairwise()}: Layout-creating function which can take statistics function arguments
 and additional format arguments. This function is a wrapper for \code{\link[rtables:analyze]{rtables::analyze()}}.
 
 \item \code{s_coxph_pairwise()}: Statistics function which analyzes HR, CIs of HR, and p-value of a Cox-PH model.
-
-\item \code{a_coxph_pairwise()}: Formatted analysis function which is used as \code{afun} in \code{coxph_pairwise()}.
 
 }}
 \examples{
@@ -159,9 +159,26 @@ adtte_f <- tern_ex_adtte |>
   filter(PARAMCD == "OS") |>
   mutate(is_event = CNSR == 0)
 
+# Direct use of the formatted analysis function is possible:
+basic_table() |>
+  split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
+  add_colcounts() |>
+  analyze(
+    vars = "AVAL",
+    afun = a_coxph_pairwise,
+    var_labels = "Unstratified Analysis",
+    show_labels = "visible",
+    extra_args = list(
+      is_event = "is_event",
+      .stats = c("pvalue", "hr", "hr_ci")
+    )
+  ) |>
+  build_table(df = adtte_f)
+
 df <- adtte_f |> filter(ARMCD == "ARM A")
 df_ref_group <- adtte_f |> filter(ARMCD == "ARM B")
 
+# Alternatively the layout generating function can be used:
 basic_table() |>
   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
   add_colcounts() |>

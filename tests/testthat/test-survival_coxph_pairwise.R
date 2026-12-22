@@ -1,3 +1,22 @@
+testthat::test_that("a_coxph_pairwise works with default arguments", {
+  adtte_f <- tern_ex_adtte |>
+    dplyr::filter(PARAMCD == "OS") |>
+    dplyr::mutate(is_event = CNSR == 0)
+  df <- adtte_f |> dplyr::filter(ARMCD == "ARM A")
+  df_ref <- adtte_f |> dplyr::filter(ARMCD == "ARM B")
+
+  result <- testthat::expect_silent(a_coxph_pairwise(
+    df = df,
+    .ref_group = df_ref,
+    .in_ref_col = FALSE,
+    .var = "AVAL",
+    is_event = "is_event"
+  ))
+
+  testthat::expect_s3_class(result, "RowsVerticalSection")
+  testthat::expect_length(result, 3L)
+})
+
 testthat::test_that("s_coxph_pairwise works with default arguments and no stratification factors", {
   adtte_f <- tern_ex_adtte |>
     dplyr::filter(PARAMCD == "OS") |>

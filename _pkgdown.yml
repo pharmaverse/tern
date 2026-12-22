@@ -68,6 +68,8 @@ reference:
       - s_surv_timepoint
       - s_surv_time
       - s_test_proportion_diff
+      - a_coxph_pairwise
+      - coxph_pairwise
 
   - title: Model-Specific Functions
     desc: These functions help with fitting or extracting results from specific

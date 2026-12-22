@@ -168,7 +168,31 @@ s_coxph_pairwise <- function(df,
 #' @return
 #' * `a_coxph_pairwise()` returns the corresponding list with formatted [rtables::CellValue()].
 #'
-#' @keywords internal
+#' @examples
+#' library(dplyr)
+#'
+#' adtte_f <- tern_ex_adtte |>
+#'   filter(PARAMCD == "OS") |>
+#'   mutate(is_event = CNSR == 0)
+#'
+#' # Direct use of the formatted analysis function is possible:
+#' basic_table() |>
+#'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
+#'   add_colcounts() |>
+#'   analyze(
+#'     vars = "AVAL",
+#'     afun = a_coxph_pairwise,
+#'     var_labels = "Unstratified Analysis",
+#'     show_labels = "visible",
+#'     extra_args = list(
+#'       is_event = "is_event",
+#'       .stats = c("pvalue", "hr", "hr_ci")
+#'     )
+#'   ) |>
+#'   build_table(df = adtte_f)
+#'
+#' @export
+#' @order 2
 a_coxph_pairwise <- function(df,
                              ...,
                              .stats = NULL,
@@ -235,15 +259,10 @@ a_coxph_pairwise <- function(df,
 #'   the statistics from `s_coxph_pairwise()` to the table layout.
 #'
 #' @examples
-#' library(dplyr)
-#'
-#' adtte_f <- tern_ex_adtte |>
-#'   filter(PARAMCD == "OS") |>
-#'   mutate(is_event = CNSR == 0)
-#'
 #' df <- adtte_f |> filter(ARMCD == "ARM A")
 #' df_ref_group <- adtte_f |> filter(ARMCD == "ARM B")
 #'
+#' # Alternatively the layout generating function can be used:
 #' basic_table() |>
 #'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
 #'   add_colcounts() |>
@@ -267,7 +286,7 @@ a_coxph_pairwise <- function(df,
 #'   build_table(df = adtte_f)
 #'
 #' @export
-#' @order 2
+#' @order 3
 coxph_pairwise <- function(lyt,
                            vars,
                            strata = NULL,
