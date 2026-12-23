@@ -14,6 +14,32 @@ argument.
 ## Usage
 
 ``` r
+s_coxph_pairwise(
+  df,
+  .ref_group,
+  .in_ref_col,
+  .var,
+  is_event,
+  strata = NULL,
+  strat = lifecycle::deprecated(),
+  control = control_coxph(),
+  ...
+)
+
+a_coxph_pairwise(
+  df,
+  ...,
+  .ref_group,
+  .in_ref_col,
+  .var,
+  .df_row = NULL,
+  .stats = NULL,
+  .stat_names = NULL,
+  .formats = NULL,
+  .labels = NULL,
+  .indent_mods = NULL
+)
+
 coxph_pairwise(
   lyt,
   vars,
@@ -31,46 +57,44 @@ coxph_pairwise(
   .labels = NULL,
   .indent_mods = NULL
 )
-
-s_coxph_pairwise(
-  df,
-  .ref_group,
-  .in_ref_col,
-  .var,
-  is_event,
-  strata = NULL,
-  strat = lifecycle::deprecated(),
-  control = control_coxph(),
-  ...
-)
-
-a_coxph_pairwise(
-  df,
-  ...,
-  .stats = NULL,
-  .stat_names = NULL,
-  .formats = NULL,
-  .labels = NULL,
-  .indent_mods = NULL
-)
 ```
 
 ## Arguments
 
-- lyt:
+- df:
 
-  (`PreDataTableLayouts`)\
-  layout that analyses will be added to.
+  (`data.frame`)\
+  data set containing all analysis variables.
 
-- vars:
+- .ref_group:
 
-  (`character`)\
-  variable names for the primary analysis variable to be iterated over.
+  (`data.frame` or `vector`)\
+  the data corresponding to the reference group.
+
+- .in_ref_col:
+
+  (`flag`)\
+  `TRUE` when working with the reference level, `FALSE` otherwise.
+
+- .var:
+
+  (`string`)\
+  single variable name that is passed by `rtables` when requested by a
+  statistics function.
+
+- is_event:
+
+  (`flag`)\
+  `TRUE` if event, `FALSE` if time to event is censored.
 
 - strata:
 
   (`character` or `NULL`)\
   variable names indicating stratification factors.
+
+- strat:
+
+  **\[deprecated\]** Please use the `strata` argument instead.
 
 - control:
 
@@ -101,38 +125,15 @@ a_coxph_pairwise(
     one-sided testing. Note that one-sided testing is not supported when
     `pval_method = "likelihood"`.
 
-- na_str:
-
-  (`string`)\
-  string used to replace all `NA` or empty values in the output.
-
-- nested:
-
-  (`flag`)\
-  whether this layout instruction should be applied within the existing
-  layout structure \_if possible (`TRUE`, the default) or as a new
-  top-level element (`FALSE`). Ignored if it would nest a split.
-  underneath analyses, which is not allowed.
-
 - ...:
 
   additional arguments for the lower level functions.
 
-- var_labels:
+- .df_row:
 
-  (`character`)\
-  variable labels.
-
-- show_labels:
-
-  (`string`)\
-  label visibility: one of "default", "visible" and "hidden".
-
-- table_names:
-
-  (`character`)\
-  this can be customized in the case that the same `vars` are analyzed
-  multiple times, to avoid warnings from `rtables`.
+  (`data.frame` or `NULL`)\
+  data for the current row, supplied by `rtables` for automatic
+  formatting.
 
 - .stats:
 
@@ -167,46 +168,46 @@ a_coxph_pairwise(
   indent modifiers for the labels. Defaults to 0, which corresponds to
   the unmodified default behavior. Can be negative.
 
-- df:
+- lyt:
 
-  (`data.frame`)\
-  data set containing all analysis variables.
+  (`PreDataTableLayouts`)\
+  layout that analyses will be added to.
 
-- .ref_group:
+- vars:
 
-  (`data.frame` or `vector`)\
-  the data corresponding to the reference group.
+  (`character`)\
+  variable names for the primary analysis variable to be iterated over.
 
-- .in_ref_col:
-
-  (`flag`)\
-  `TRUE` when working with the reference level, `FALSE` otherwise.
-
-- .var:
+- na_str:
 
   (`string`)\
-  single variable name that is passed by `rtables` when requested by a
-  statistics function.
+  string used to replace all `NA` or empty values in the output.
 
-- is_event:
+- nested:
 
   (`flag`)\
-  `TRUE` if event, `FALSE` if time to event is censored.
+  whether this layout instruction should be applied within the existing
+  layout structure \_if possible (`TRUE`, the default) or as a new
+  top-level element (`FALSE`). Ignored if it would nest a split.
+  underneath analyses, which is not allowed.
 
-- strat:
+- var_labels:
 
-  **\[deprecated\]** Please use the `strata` argument instead.
+  (`character`)\
+  variable labels.
+
+- show_labels:
+
+  (`string`)\
+  label visibility: one of "default", "visible" and "hidden".
+
+- table_names:
+
+  (`character`)\
+  this can be customized in the case that the same `vars` are analyzed
+  multiple times, to avoid warnings from `rtables`.
 
 ## Value
-
-- `coxph_pairwise()` returns a layout object suitable for passing to
-  further layouting functions, or to
-  [`rtables::build_table()`](https://insightsengineering.github.io/rtables/latest-tag/reference/build_table.html).
-  Adding this function to an `rtable` layout will add formatted rows
-  containing the statistics from `s_coxph_pairwise()` to the table
-  layout.
-
-&nbsp;
 
 - `s_coxph_pairwise()` returns the statistics:
 
@@ -225,18 +226,27 @@ a_coxph_pairwise(
 - `a_coxph_pairwise()` returns the corresponding list with formatted
   [`rtables::CellValue()`](https://insightsengineering.github.io/rtables/latest-tag/reference/CellValue.html).
 
-## Functions
+&nbsp;
 
-- `coxph_pairwise()`: Layout-creating function which can take statistics
-  function arguments and additional format arguments. This function is a
-  wrapper for
-  [`rtables::analyze()`](https://insightsengineering.github.io/rtables/latest-tag/reference/analyze.html).
+- `coxph_pairwise()` returns a layout object suitable for passing to
+  further layouting functions, or to
+  [`rtables::build_table()`](https://insightsengineering.github.io/rtables/latest-tag/reference/build_table.html).
+  Adding this function to an `rtable` layout will add formatted rows
+  containing the statistics from `s_coxph_pairwise()` to the table
+  layout.
+
+## Functions
 
 - `s_coxph_pairwise()`: Statistics function which analyzes HR, CIs of
   HR, and p-value of a Cox-PH model.
 
 - `a_coxph_pairwise()`: Formatted analysis function which is used as
   `afun` in `coxph_pairwise()`.
+
+- `coxph_pairwise()`: Layout-creating function which can take statistics
+  function arguments and additional format arguments. This function is a
+  wrapper for
+  [`rtables::analyze()`](https://insightsengineering.github.io/rtables/latest-tag/reference/analyze.html).
 
 ## Examples
 
@@ -247,9 +257,76 @@ adtte_f <- tern_ex_adtte |>
   filter(PARAMCD == "OS") |>
   mutate(is_event = CNSR == 0)
 
+s_coxph_pairwise(
+  df = filter(adtte_f, ARMCD == "ARM A"),
+  .ref_group = filter(adtte_f, ARMCD == "ARM B"),
+  .in_ref_col = FALSE,
+  .var = "AVAL",
+  is_event = "is_event"
+)
+#> $pvalue
+#> [1] 0.09049511
+#> attr(,"label")
+#> [1] "p-value (log-rank)"
+#> 
+#> $lr_stat_df
+#> [1] 2.865544 1.000000
+#> attr(,"label")
+#> [1] "Log-rank Degrees of freedom"
+#> 
+#> $hr
+#> [1] 0.7108557
+#> attr(,"label")
+#> [1] "Hazard Ratio"
+#> 
+#> $hr_ci
+#> [1] 0.4779138 1.0573368
+#> attr(,"label")
+#> [1] "95% CI"
+#> 
+#> $hr_ci_3d
+#> [1] 0.7108557 0.4779138 1.0573368
+#> attr(,"label")
+#> [1] "Hazard Ratio (95% CI)"
+#> 
+#> $n_tot
+#> [1] 142
+#> attr(,"label")
+#> [1] "Total n"
+#> 
+#> $n_tot_events
+#> [1] 101
+#> attr(,"label")
+#> [1] "Total events"
+#> 
+
+# Direct use of the formatted analysis function:
+basic_table() |>
+  split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
+  add_colcounts() |>
+  analyze(
+    vars = "AVAL",
+    afun = a_coxph_pairwise,
+    var_labels = "Unstratified Analysis",
+    show_labels = "visible",
+    extra_args = list(
+      is_event = "is_event",
+      .stats = c("pvalue", "hr", "hr_ci")
+    )
+  ) |>
+  build_table(df = adtte_f)
+#>                         ARM A       ARM B          ARM C    
+#>                         (N=69)      (N=73)         (N=58)   
+#> ————————————————————————————————————————————————————————————
+#> Unstratified Analysis                                       
+#>   p-value (log-rank)                0.0905         0.0086   
+#>   Hazard Ratio                       1.41           1.81    
+#>   95% CI                         (0.95, 2.09)   (1.16, 2.84)
+
 df <- adtte_f |> filter(ARMCD == "ARM A")
 df_ref_group <- adtte_f |> filter(ARMCD == "ARM B")
 
+# Alternatively the layout generating function can be used:
 basic_table() |>
   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
   add_colcounts() |>

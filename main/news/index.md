@@ -2,6 +2,14 @@
 
 ## tern 0.9.13.9000
 
+#### Enhancements
+
+- Exported
+  [`s_coxph_pairwise()`](https://pharmaverse.github.io/tern/reference/survival_coxph_pairwise.md)
+  and
+  [`a_coxph_pairwise()`](https://pharmaverse.github.io/tern/reference/survival_coxph_pairwise.md)
+  to allow direct use as standalone statistics and formatting functions.
+
 #### Bug Fixes
 
 - [`prop_strat_wilson()`](https://pharmaverse.github.io/tern/reference/h_proportions.md)

@@ -300,6 +300,10 @@ formatted analysis functions.
   [`s_test_proportion_diff()`](https://pharmaverse.github.io/tern/reference/prop_diff_test.md)
   [`a_test_proportion_diff()`](https://pharmaverse.github.io/tern/reference/prop_diff_test.md)
   **\[stable\]** : Difference test for two proportions
+- [`s_coxph_pairwise()`](https://pharmaverse.github.io/tern/reference/survival_coxph_pairwise.md)
+  [`a_coxph_pairwise()`](https://pharmaverse.github.io/tern/reference/survival_coxph_pairwise.md)
+  [`coxph_pairwise()`](https://pharmaverse.github.io/tern/reference/survival_coxph_pairwise.md)
+  **\[stable\]** : Analyze a pairwise Cox-PH model
 
 ## Model-Specific Functions
 
