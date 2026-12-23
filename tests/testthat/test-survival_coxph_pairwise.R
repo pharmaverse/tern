@@ -131,6 +131,96 @@ testthat::test_that("s_coxph_pairwise works with stratification factors for Log-
   testthat::expect_equal(log_rank_pvalue, original_survdiff$pvalue)
 })
 
+testthat::test_that("a_coxph_pairwise works with default arguments", {
+  adtte_f <- tern_ex_adtte |>
+    dplyr::filter(PARAMCD == "OS") |>
+    dplyr::mutate(is_event = CNSR == 0)
+  df <- adtte_f |> dplyr::filter(ARMCD == "ARM A")
+  df_ref <- adtte_f |> dplyr::filter(ARMCD == "ARM B")
+
+  result <- testthat::expect_silent(a_coxph_pairwise(
+    df = df,
+    .ref_group = df_ref,
+    .in_ref_col = FALSE,
+    .var = "AVAL",
+    is_event = "is_event"
+  ))
+
+  testthat::expect_s3_class(result, "RowsVerticalSection")
+  testthat::expect_length(result, 7L)
+})
+
+testthat::test_that("a_coxph_pairwise works directly with analyze using default options", {
+  adtte_f <- tern_ex_adtte |>
+    dplyr::filter(PARAMCD == "OS") |>
+    dplyr::mutate(is_event = CNSR == 0)
+  lyt <- basic_table() |>
+    split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
+    add_colcounts()
+
+  direct <- lyt |>
+    analyze(
+      vars = "AVAL",
+      afun = a_coxph_pairwise,
+      var_labels = "Unstratified Analysis",
+      show_labels = "visible",
+      extra_args = list(is_event = "is_event", .stats = c("pvalue", "hr", "hr_ci"))
+    ) |>
+    build_table(df = adtte_f)
+  wrapped <- lyt |>
+    coxph_pairwise(vars = "AVAL", is_event = "is_event", var_labels = "Unstratified Analysis") |>
+    build_table(df = adtte_f)
+
+  direct_output <- capture.output(print(direct))
+  testthat::expect_equal(direct_output, capture.output(print(wrapped)))
+  testthat::expect_equal(as_result_df(direct), as_result_df(wrapped))
+  testthat::expect_match(paste(direct_output, collapse = "\n"), "Hazard Ratio")
+})
+
+testthat::test_that("a_coxph_pairwise works directly with analyze using custom options", {
+  adtte_f <- tern_ex_adtte |>
+    dplyr::filter(PARAMCD == "OS") |>
+    dplyr::mutate(is_event = CNSR == 0)
+  lyt <- basic_table() |>
+    split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
+    add_colcounts()
+  custom_stats <- list("pvalue", "hr", "hr_ci", mean = function(df, .var, ...) {
+    formatters::with_label(mean(df[[.var]], na.rm = TRUE), "Mean")
+  })
+
+  direct <- lyt |>
+    analyze(
+      vars = "AVAL",
+      afun = a_coxph_pairwise,
+      var_labels = "Unstratified Analysis",
+      show_labels = "visible",
+      extra_args = list(
+        is_event = "is_event",
+        strata = "SEX",
+        control = control_coxph(pval_method = "wald"),
+        .stats = custom_stats,
+        .formats = c(mean = "auto")
+      )
+    ) |>
+    build_table(df = adtte_f)
+  wrapped <- lyt |>
+    coxph_pairwise(
+      vars = "AVAL",
+      is_event = "is_event",
+      var_labels = "Unstratified Analysis",
+      strata = "SEX",
+      control = control_coxph(pval_method = "wald"),
+      .stats = custom_stats,
+      .formats = c(mean = "auto")
+    ) |>
+    build_table(df = adtte_f)
+
+  direct_output <- capture.output(print(direct))
+  testthat::expect_equal(direct_output, capture.output(print(wrapped)))
+  testthat::expect_equal(as_result_df(direct), as_result_df(wrapped))
+  testthat::expect_match(paste(direct_output, collapse = "\n"), "Hazard Ratio")
+})
+
 testthat::test_that("coxph_pairwise works with default arguments and no stratification factors", {
   adtte_f <- tern_ex_adtte |>
     dplyr::filter(PARAMCD == "OS") |>

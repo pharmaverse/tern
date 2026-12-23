@@ -1,5 +1,9 @@
 # tern 0.9.13.9000
 
+### Enhancements
+
+* Exported `s_coxph_pairwise()` and `a_coxph_pairwise()` to allow direct use as standalone statistics and formatting functions.
+
 ### Bug Fixes
 
 * `prop_strat_wilson()` now gives an informative error when no stratum has both

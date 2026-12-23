@@ -12,6 +12,7 @@
 #' @inheritParams s_surv_time
 #' @param strata (`character` or `NULL`)\cr variable names indicating stratification factors.
 #' @param strat `r lifecycle::badge("deprecated")` Please use the `strata` argument instead.
+#' @param .df_row (`data.frame` or `NULL`)\cr data for the current row, supplied by `rtables` for automatic formatting.
 #' @param control (`list`)\cr parameters for comparison details, specified by using the helper function
 #'   [control_coxph()]. Some possible parameter options are:
 #'   * `pval_method` (`string`)\cr p-value method for testing the null hypothesis that hazard ratio = 1. Default
@@ -28,7 +29,7 @@
 #'   Options are: ``r shQuote(get_stats("coxph_pairwise"), type = "sh")``
 #'
 #' @name survival_coxph_pairwise
-#' @order 1
+#' @order 0
 NULL
 
 #' @describeIn survival_coxph_pairwise Statistics function which analyzes HR, CIs of HR, and p-value of a Cox-PH model.
@@ -41,7 +42,23 @@ NULL
 #'   * `n_tot`: Total number of observations.
 #'   * `n_tot_events`: Total number of events.
 #'
-#' @keywords internal
+#' @examples
+#' library(dplyr)
+#'
+#' adtte_f <- tern_ex_adtte |>
+#'   filter(PARAMCD == "OS") |>
+#'   mutate(is_event = CNSR == 0)
+#'
+#' s_coxph_pairwise(
+#'   df = filter(adtte_f, ARMCD == "ARM A"),
+#'   .ref_group = filter(adtte_f, ARMCD == "ARM B"),
+#'   .in_ref_col = FALSE,
+#'   .var = "AVAL",
+#'   is_event = "is_event"
+#' )
+#'
+#' @export
+#' @order 1
 s_coxph_pairwise <- function(df,
                              .ref_group,
                              .in_ref_col,
@@ -168,9 +185,31 @@ s_coxph_pairwise <- function(df,
 #' @return
 #' * `a_coxph_pairwise()` returns the corresponding list with formatted [rtables::CellValue()].
 #'
-#' @keywords internal
+#' @examples
+#' # Direct use of the formatted analysis function:
+#' basic_table() |>
+#'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
+#'   add_colcounts() |>
+#'   analyze(
+#'     vars = "AVAL",
+#'     afun = a_coxph_pairwise,
+#'     var_labels = "Unstratified Analysis",
+#'     show_labels = "visible",
+#'     extra_args = list(
+#'       is_event = "is_event",
+#'       .stats = c("pvalue", "hr", "hr_ci")
+#'     )
+#'   ) |>
+#'   build_table(df = adtte_f)
+#'
+#' @export
+#' @order 2
 a_coxph_pairwise <- function(df,
                              ...,
+                             .ref_group,
+                             .in_ref_col,
+                             .var,
+                             .df_row = NULL,
                              .stats = NULL,
                              .stat_names = NULL,
                              .formats = NULL,
@@ -178,7 +217,14 @@ a_coxph_pairwise <- function(df,
                              .indent_mods = NULL) {
   # Check for additional parameters to the statistics function
   dots_extra_args <- list(...)
-  extra_afun_params <- retrieve_extra_afun_params(names(dots_extra_args$.additional_fun_parameters))
+  extra_afun_params <- retrieve_extra_afun_params(setdiff(
+    names(dots_extra_args$.additional_fun_parameters),
+    c(".ref_group", ".in_ref_col", ".var", ".df_row")
+  ))
+  extra_afun_params <- c(
+    list(.ref_group = .ref_group, .in_ref_col = .in_ref_col, .var = .var, .df_row = .df_row),
+    extra_afun_params
+  )
   dots_extra_args$.additional_fun_parameters <- NULL
 
   # Check for user-defined functions
@@ -235,15 +281,10 @@ a_coxph_pairwise <- function(df,
 #'   the statistics from `s_coxph_pairwise()` to the table layout.
 #'
 #' @examples
-#' library(dplyr)
-#'
-#' adtte_f <- tern_ex_adtte |>
-#'   filter(PARAMCD == "OS") |>
-#'   mutate(is_event = CNSR == 0)
-#'
 #' df <- adtte_f |> filter(ARMCD == "ARM A")
 #' df_ref_group <- adtte_f |> filter(ARMCD == "ARM B")
 #'
+#' # Alternatively the layout generating function can be used:
 #' basic_table() |>
 #'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
 #'   add_colcounts() |>
@@ -265,9 +306,8 @@ a_coxph_pairwise <- function(df,
 #'     control = control_coxph(pval_method = "wald")
 #'   ) |>
 #'   build_table(df = adtte_f)
-#'
 #' @export
-#' @order 2
+#' @order 3
 coxph_pairwise <- function(lyt,
                            vars,
                            strata = NULL,
@@ -299,7 +339,9 @@ coxph_pairwise <- function(lyt,
 
   # Append additional info from layout to the analysis function
   extra_args[[".additional_fun_parameters"]] <- get_additional_afun_params(add_alt_df = FALSE)
-  formals(a_coxph_pairwise) <- c(formals(a_coxph_pairwise), extra_args[[".additional_fun_parameters"]])
+  additional_formals <- extra_args[[".additional_fun_parameters"]]
+  additional_formals <- additional_formals[setdiff(names(additional_formals), names(formals(a_coxph_pairwise)))]
+  formals(a_coxph_pairwise) <- c(formals(a_coxph_pairwise), additional_formals)
 
   analyze(
     lyt = lyt,
