@@ -281,9 +281,6 @@ a_coxph_pairwise <- function(df,
 #'   the statistics from `s_coxph_pairwise()` to the table layout.
 #'
 #' @examples
-#' df <- adtte_f |> filter(ARMCD == "ARM A")
-#' df_ref_group <- adtte_f |> filter(ARMCD == "ARM B")
-#'
 #' # Alternatively the layout generating function can be used:
 #' basic_table() |>
 #'   split_cols_by(var = "ARMCD", ref_group = "ARM A") |>
